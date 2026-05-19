@@ -29,30 +29,44 @@ Note-app/
 
 ## How to Run
 
-1. Install the required packages:
+1. Activate the virtual environment:
 
-```bash
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+2. Install the required packages if they are not installed yet:
+
+```powershell
 pip install fastapi uvicorn
 ```
 
-2. Start the server:
+3. Start the server with Uvicorn:
 
-```bash
+```powershell
 uvicorn main:app --reload
 ```
 
-3. Open the app in your browser:
+You can also run Uvicorn directly from the virtual environment without activating it:
+
+```powershell
+.\venv\Scripts\uvicorn.exe main:app --reload
+```
+
+5. Open the app in your browser:
 
 ```text
 http://127.0.0.1:8000
 ```
 
+To stop the server, press `Ctrl + C` in the terminal.
+
 ## API Endpoints
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/api/notes` | Get all notes |
-| POST | `/api/notes` | Create a new note |
+| Method | Endpoint               | Description         |
+| ------ | ---------------------- | ------------------- |
+| GET    | `/api/notes`           | Get all notes       |
+| POST   | `/api/notes`           | Create a new note   |
 | DELETE | `/api/notes/{note_id}` | Delete a note by ID |
 
 ## Note
